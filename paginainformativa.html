@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGE — Tipos y Características</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+    <h1>Tipos y <span>Características</span></h1>
+    <p>Conoce los distintos sistemas de gestión empresarial</p>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">SGE</a>
+        <button class="hamburguesa" id="hamburguesa"><span></span><span></span><span></span></button>
+        <ul id="menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="paginainformativa.html" class="activo">Tipos y características</a></li>
+            <li><a href="paginaOdoo.html">Odoo</a></li>
+            <li><a href="paginaelaboracioninformes.html">Informes y exportación</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <h2 class="titulo-seccion">Tipos de SGE</h2>
+    <div class="grid-auto">
+        <div class="card tipo-card animar">
+            <img src="./images/ERPtipos.png" alt="ERP">
+            <div><h3>ERP</h3><p class="tipo-sigla">Enterprise Resource Planning</p><p>Integra finanzas, producción, RRHH y logística en una única plataforma.</p></div>
+        </div>
+        <div class="card tipo-card animar">
+            <img src="./images/CRMtipos.png" alt="CRM">
+            <div><h3>CRM</h3><p class="tipo-sigla">Customer Relationship Management</p><p>Gestiona las relaciones con clientes, ventas y marketing de forma centralizada.</p></div>
+        </div>
+        <div class="card tipo-card animar">
+            <img src="./images/SCMtipo.avif" alt="SCM">
+            <div><h3>SCM</h3><p class="tipo-sigla">Supply Chain Management</p><p>Optimiza la cadena de suministro, desde el proveedor hasta el cliente final.</p></div>
+        </div>
+        <div class="card tipo-card animar">
+            <img src="./images/BItipos.png" alt="BI">
+            <div><h3>BI</h3><p class="tipo-sigla">Business Intelligence</p><p>Transforma datos en información accionable mediante informes y dashboards.</p></div>
+        </div>
+        <div class="card tipo-card animar">
+            <img src="./images/BPMtipos.jfif" alt="BPM">
+            <div><h3>BPM</h3><p class="tipo-sigla">Business Process Management</p><p>Modela, automatiza y optimiza los procesos de negocio de la organización.</p></div>
+        </div>
+    </div>
+
+    <h2 class="titulo-seccion" style="margin-top: 50px;">Características comunes</h2>
+    <div class="grid-2">
+        <div class="card card-icono animar"><i class="fa-solid fa-plug"></i><h3>Integración</h3><p>Unifican las áreas de la empresa en un único sistema.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-gears"></i><h3>Automatización</h3><p>Reducen tareas manuales y repetitivas.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-database"></i><h3>Centralización de datos</h3><p>Toda la información en una base de datos común.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-arrow-up-right-dots"></i><h3>Escalabilidad</h3><p>Se adaptan al crecimiento de la empresa.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-bolt"></i><h3>Tiempo real</h3><p>Datos actualizados al instante.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-lock"></i><h3>Seguridad</h3><p>Controles de acceso para proteger la información.</p></div>
+    </div>
+</main>
+
+<footer>
+    <div><p>No dudes en contactarnos a través de estos medios.</p></div>
+    <div class="footer-contacto"><i class="fa-solid fa-envelope"></i><p>micorreoelectronico@sitio.com</p></div>
+    <div class="footer-contacto"><i class="fa-solid fa-square-phone"></i><p>123 45 67 89</p></div>
+    <div class="redes">
+        <a href="https://www.facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://x.com" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://www.instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</footer>
+
+<button id="btn-tema" onclick="cambiarTema()"><i class="fa-solid fa-circle-half-stroke"></i> Tema</button>
+
+<script>
+    const hamburguesa = document.getElementById('hamburguesa');
+    const menu = document.getElementById('menu');
+    hamburguesa.addEventListener('click', () => {
+        hamburguesa.classList.toggle('abierto');
+        menu.classList.toggle('abierto');
+    });
+    function cambiarTema() {
+        document.body.classList.toggle('claro');
+        localStorage.setItem('tema', document.body.classList.contains('claro') ? 'claro' : 'oscuro');
+    }
+    if (localStorage.getItem('tema') === 'claro') document.body.classList.add('claro');
+</script>
+
+</body>
+</html>

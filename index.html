@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGE — Inicio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+    <h1>Sistemas de <span>Gestión Empresarial</span></h1>
+    <p>Integración · Eficiencia · Decisión estratégica</p>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">SGE</a>
+        <button class="hamburguesa" id="hamburguesa"><span></span><span></span><span></span></button>
+        <ul id="menu">
+            <li><a href="index.html" class="activo">Inicio</a></li>
+            <li><a href="paginainformativa.html">Tipos y características</a></li>
+            <li><a href="paginaOdoo.html">Odoo</a></li>
+            <li><a href="paginaelaboracioninformes.html">Informes y exportación</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <p class="intro animar">Los Sistemas de Gestión Empresarial permiten integrar procesos, mejorar la eficiencia y tomar decisiones estratégicas basadas en información confiable.</p>
+
+    <h2 class="titulo-seccion">Ejemplos de SGE</h2>
+    <div class="galeria">
+        <a href="paginaOdoo.html" class="galeria-item animar" style="background-image: url('images/odoo.png')">
+            <div class="galeria-etiqueta"><strong>Odoo</strong><span>ERP Open Source</span></div>
+        </a>
+        <div class="galeria-item animar" style="background-image: url('images/nubspotcrm.webp')">
+            <div class="galeria-etiqueta"><strong>HubSpot CRM</strong><span>CRM</span></div>
+        </div>
+        <div class="galeria-item animar" style="background-image: url('images/saperp.png')">
+            <div class="galeria-etiqueta"><strong>SAP ERP</strong><span>ERP Empresarial</span></div>
+        </div>
+    </div>
+
+    <h2 class="titulo-seccion">¿Qué ofrecen los SGE?</h2>
+    <div class="grid-2">
+        <div class="card card-icono animar"><i class="fa-solid fa-network-wired"></i><h3>Integración total</h3><p>Unifican todas las áreas de la empresa en un único sistema.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-robot"></i><h3>Automatización</h3><p>Reducen tareas manuales repetitivas.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-chart-line"></i><h3>Datos en tiempo real</h3><p>Información actualizada al instante para mejores decisiones.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-shield-halved"></i><h3>Seguridad</h3><p>Control de acceso por roles para proteger la información.</p></div>
+    </div>
+</main>
+
+<footer>
+    <div><p>No dudes en contactarnos a través de estos medios.</p></div>
+    <div class="footer-contacto"><i class="fa-solid fa-envelope"></i><p>micorreoelectronico@sitio.com</p></div>
+    <div class="footer-contacto"><i class="fa-solid fa-square-phone"></i><p>123 45 67 89</p></div>
+    <div class="redes">
+        <a href="https://www.facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://x.com" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://www.instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</footer>
+
+<button id="btn-tema" onclick="cambiarTema()"><i class="fa-solid fa-circle-half-stroke"></i> Tema</button>
+
+<script>
+    const hamburguesa = document.getElementById('hamburguesa');
+    const menu = document.getElementById('menu');
+    hamburguesa.addEventListener('click', () => {
+        hamburguesa.classList.toggle('abierto');
+        menu.classList.toggle('abierto');
+    });
+
+    function cambiarTema() {
+        document.body.classList.toggle('claro');
+        localStorage.setItem('tema', document.body.classList.contains('claro') ? 'claro' : 'oscuro');
+    }
+
+    if (localStorage.getItem('tema') === 'claro') document.body.classList.add('claro');
+</script>
+
+</body>
+</html>

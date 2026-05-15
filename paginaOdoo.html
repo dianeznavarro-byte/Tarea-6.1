@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGE — Odoo</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+    <h1>Instalación y <span>Seguridad</span> en Odoo</h1>
+    <p>Guía paso a paso para instalar y configurar tu SGE</p>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">SGE</a>
+        <button class="hamburguesa" id="hamburguesa"><span></span><span></span><span></span></button>
+        <ul id="menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="paginainformativa.html">Tipos y características</a></li>
+            <li><a href="paginaOdoo.html" class="activo">Odoo</a></li>
+            <li><a href="paginaelaboracioninformes.html">Informes y exportación</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <h2 class="titulo-seccion">Instalación y configuración</h2>
+    <div class="pasos">
+        <div class="paso card animar">
+            <div class="paso-num">01</div>
+            <div class="paso-contenido">
+                <h3>Descargar Odoo</h3>
+                <p>Ve a la web oficial de Odoo y rellena el formulario (solo es necesario el nombre de tu empresa). Descarga la versión <strong>Community</strong> para Windows.</p>
+                <div class="paso-imgs">
+                    <img src="./images/instalacionodoo1.png" alt="Formulario Odoo">
+                    <img src="./images/instalacionodoo2.png" alt="Descarga">
+                </div>
+            </div>
+        </div>
+        <div class="paso card animar">
+            <div class="paso-num">02</div>
+            <div class="paso-contenido">
+                <h3>Ejecutar el instalador</h3>
+                <p>Sigue el asistente de instalación. Al terminar pulsa <strong>Finish</strong>; se abrirá una página para crear tu base de datos inicial.</p>
+                <div class="paso-imgs">
+                    <img src="./images/instalacionodoo3.png" alt="Instalador">
+                    <img src="./images/instalacionodoo4.png" alt="Base de datos">
+                    <img src="./images/instalacionodoo5.png" alt="Creación BD">
+                </div>
+            </div>
+        </div>
+        <div class="paso card animar">
+            <div class="paso-num">03</div>
+            <div class="paso-contenido">
+                <h3>Acceder a Odoo</h3>
+                <p>Ya puedes instalar los módulos que necesites desde el panel principal. Funcionan como apps dentro del sistema.</p>
+                <div class="paso-imgs">
+                    <img src="./images/instalacionodoo6.png" alt="Panel Odoo">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="titulo-seccion">Seguridad en Odoo: roles y privilegios</h2>
+    <div class="grid-2">
+        <div class="card card-icono animar"><i class="fa-solid fa-user-shield"></i><h3>Roles de usuario</h3><p>Definen el tipo de usuario: administrador, vendedor, contable… Cada rol lleva permisos predefinidos.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-key"></i><h3>Privilegios de acceso</h3><p>Determinan qué puede hacer cada usuario: ver, crear, modificar o eliminar información.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-users-gear"></i><h3>Grupos de acceso</h3><p>Agrupan usuarios con los mismos permisos para simplificar la gestión en organizaciones grandes.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-eye-slash"></i><h3>Reglas de visibilidad</h3><p>Limitan qué registros ve cada usuario, asegurando que acceda solo a lo que le corresponde.</p></div>
+    </div>
+</main>
+
+<footer>
+    <div><p>No dudes en contactarnos a través de estos medios.</p></div>
+    <div class="footer-contacto"><i class="fa-solid fa-envelope"></i><p>micorreoelectronico@sitio.com</p></div>
+    <div class="footer-contacto"><i class="fa-solid fa-square-phone"></i><p>123 45 67 89</p></div>
+    <div class="redes">
+        <a href="https://www.facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://x.com" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://www.instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</footer>
+
+<button id="btn-tema" onclick="cambiarTema()"><i class="fa-solid fa-circle-half-stroke"></i> Tema</button>
+
+<script>
+    const hamburguesa = document.getElementById('hamburguesa');
+    const menu = document.getElementById('menu');
+    hamburguesa.addEventListener('click', () => {
+        hamburguesa.classList.toggle('abierto');
+        menu.classList.toggle('abierto');
+    });
+    function cambiarTema() {
+        document.body.classList.toggle('claro');
+        localStorage.setItem('tema', document.body.classList.contains('claro') ? 'claro' : 'oscuro');
+    }
+    if (localStorage.getItem('tema') === 'claro') document.body.classList.add('claro');
+</script>
+
+</body>
+</html>

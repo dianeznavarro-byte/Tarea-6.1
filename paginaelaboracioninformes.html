@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGE — Informes y Exportación</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+
+<header>
+    <h1>Elaboración y <span>Exportación</span> de Informes</h1>
+    <p>Cómo generar y exportar información desde Odoo</p>
+</header>
+
+<nav>
+    <div class="nav-inner">
+        <a href="index.html" class="nav-logo">SGE</a>
+        <button class="hamburguesa" id="hamburguesa"><span></span><span></span><span></span></button>
+        <ul id="menu">
+            <li><a href="index.html">Inicio</a></li>
+            <li><a href="paginainformativa.html">Tipos y características</a></li>
+            <li><a href="paginaOdoo.html">Odoo</a></li>
+            <li><a href="paginaelaboracioninformes.html" class="activo">Informes y exportación</a></li>
+        </ul>
+    </div>
+</nav>
+
+<main>
+    <h2 class="titulo-seccion">Elaboración de informes</h2>
+    <div class="pasos">
+        <div class="paso card animar">
+            <div class="paso-num">01</div>
+            <div class="paso-contenido">
+                <h3>Activar el módulo CRM</h3>
+                <p>Activa el módulo <strong>CRM</strong> desde la tienda de apps de Odoo. Antes de crear informes, crea al menos un <strong>lead</strong> nuevo.</p>
+                <div class="paso-imgs">
+                    <img src="./images/exportacion1.png" alt="Activar CRM">
+                    <img src="./images/exportacion2.png" alt="Crear lead">
+                </div>
+            </div>
+        </div>
+        <div class="paso card animar">
+            <div class="paso-num">02</div>
+            <div class="paso-contenido">
+                <h3>Generar informes</h3>
+                <p>Ve al menú <strong>Informes</strong> y elige el tipo. Puedes filtrar por fechas, agrupar datos y cambiar la vista (lista, gráfica, tabla dinámica). Para guardar, haz clic derecho → <strong>Guardar como</strong>.</p>
+                <div class="paso-imgs">
+                    <img src="./images/exportacion3.png" alt="Menú Informes">
+                    <img src="./images/exportacion4.png" alt="Guardar informe">
+                </div>
+            </div>
+        </div>
+        <div class="paso card animar">
+            <div class="paso-num">03</div>
+            <div class="paso-contenido">
+                <h3>Exportar información</h3>
+                <p>Ve a <strong>Configuración → Exportar todo</strong>. Odoo descargará automáticamente un archivo <strong>Excel (.xlsx)</strong> con todos los datos.</p>
+                <div class="paso-imgs">
+                    <img src="./images/exportacion5.png" alt="Exportar datos">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <h2 class="titulo-seccion">Vistas y formatos disponibles</h2>
+    <div class="grid-2">
+        <div class="card card-icono animar"><i class="fa-solid fa-list"></i><h3>Vista Lista</h3><p>Muestra registros en formato tabla para revisión rápida.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-chart-bar"></i><h3>Vista Gráfica</h3><p>Barras, líneas o sectores para análisis visual de datos.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-table-cells"></i><h3>Tabla dinámica</h3><p>Agrupa y pivota datos para análisis multidimensional sin código.</p></div>
+        <div class="card card-icono animar"><i class="fa-solid fa-file-excel"></i><h3>Exportación XLSX</h3><p>Descarga completa en Excel para tratamiento externo.</p></div>
+    </div>
+</main>
+
+<footer>
+    <div><p>No dudes en contactarnos a través de estos medios.</p></div>
+    <div class="footer-contacto"><i class="fa-solid fa-envelope"></i><p>micorreoelectronico@sitio.com</p></div>
+    <div class="footer-contacto"><i class="fa-solid fa-square-phone"></i><p>123 45 67 89</p></div>
+    <div class="redes">
+        <a href="https://www.facebook.com" target="_blank"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://x.com" target="_blank"><i class="fa-brands fa-twitter"></i></a>
+        <a href="https://www.instagram.com" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+    </div>
+</footer>
+
+<button id="btn-tema" onclick="cambiarTema()"><i class="fa-solid fa-circle-half-stroke"></i> Tema</button>
+
+<script>
+    const hamburguesa = document.getElementById('hamburguesa');
+    const menu = document.getElementById('menu');
+    hamburguesa.addEventListener('click', () => {
+        hamburguesa.classList.toggle('abierto');
+        menu.classList.toggle('abierto');
+    });
+    function cambiarTema() {
+        document.body.classList.toggle('claro');
+        localStorage.setItem('tema', document.body.classList.contains('claro') ? 'claro' : 'oscuro');
+    }
+    if (localStorage.getItem('tema') === 'claro') document.body.classList.add('claro');
+</script>
+
+</body>
+</html>
